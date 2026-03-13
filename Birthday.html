@@ -1,0 +1,175 @@
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Sister</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fad0c4, #ffecd2);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #d81b60;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        p {
+            color: #444;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .love-line{
+            font-size:1.2rem;
+            font-weight:600;
+            color:#d81b60;
+            margin-top:15px;
+        }
+
+        .btn-surprise {
+            background: #d81b60;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(216, 27, 96, 0.4);
+            margin-top: 30px;
+        }
+
+        .btn-surprise:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(216, 27, 96, 0.5);
+            background: #ad1457;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(216, 27, 96, 0.3);
+            font-size: 20px;
+            user-select: none;
+            animation: float 6s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="hearts-container"></div>
+
+<div class="card">
+
+<h1>Happy Birthday 🎂</h1>
+
+<p>To my wonderful sister,</p>
+
+<p>
+On this special day I make du'a for you.<br><br>
+
+May <strong>Allah (SWT)</strong> fill your life with barakah, guide you always to the straight path,
+grant you success in this dunya and the akhirah, and protect you from every harm.
+May your heart always stay close to Allah and your days be filled with peace and happiness.
+</p>
+
+<p><strong>Ameen 🤍</strong></p>
+
+<p class="love-line">I love you soo much Aunty Nabeela ❤️</p>
+
+<button class="btn-surprise" onclick="celebrate()">
+Click for a Surprise 🎁
+</button>
+
+<p style="margin-top:15px; font-size:0.9rem; color:#555;">
+A small du'a from your brother 🤲
+</p>
+
+</div>
+
+<script>
+
+function celebrate(){
+
+confetti({
+particleCount:150,
+spread:70,
+origin:{y:0.6},
+colors:['#ff69b4','#ff1493','#ffd700']
+});
+
+setTimeout(()=>{
+
+alert("Dear sister, may Allah bless your new year with barakah, protect you always, increase your iman, and grant you success in both this life and the Hereafter. Ameen 🤲");
+
+},600);
+}
+
+function createHeart(){
+
+const heart=document.createElement('div');
+heart.classList.add('heart');
+heart.innerHTML='❤️';
+
+heart.style.left=Math.random()*100+'vw';
+heart.style.animationDuration=Math.random()*3+4+'s';
+
+document.getElementById('hearts-container').appendChild(heart);
+
+setTimeout(()=>{heart.remove();},6000);
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>
+```
+
